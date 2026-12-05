@@ -11,8 +11,16 @@
 \usepackage{indentfirst}
 \setlength\parindent{12.5mm}
 \usepackage{tocloft}
-% Размеры заголовков разделов и подразделов
 \usepackage{titlesec}
+\titleformat{\section}[hang]
+    {\normalfont\huge\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+    {\normalfont\LARGE\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}[hang]
+    {\normalfont\Large\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{\paragraph}[block]
+    {\normalfont\Large\bfseries}{}{0pt}{}
+\titlespacing{\paragraph}{0pt}{1em}{0.5em}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{ragged2e}
 \usepackage{multicol}
@@ -68,12 +76,25 @@
 \newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
 \DeclareGraphicsExtensions{.pdf,.png,.jpg}
 \renewcommand\contentsname{Оглавление}
+\usepackage[hidelinks]{hyperref}
 
 \begin{document}
 \input{titles/title.tex}
 \input{technical_parts/content.tex}
+\Large
 \input{technical_parts/intro.tex}
 \input{sections/problem.tex}
 \input{sections/literature.tex}
-\input{technical_parts/bibl.tex}
+
+\phantomsection
+\addcontentsline{toc}{section}{Список литературы}
+\begingroup
+\raggedright
+\interlinepenalty=10000
+\urlstyle{same}
+\bibliographystyle{unsrturl}
+% Сохраняем полный список, пока ссылки не проставлены в тексте.
+\nocite{*}
+\bibliography{technical_parts/bibl}
+\endgroup
 \end{document}

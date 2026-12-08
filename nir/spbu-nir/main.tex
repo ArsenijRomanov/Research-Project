@@ -22,6 +22,9 @@
     {\normalfont\Large\bfseries}{}{0pt}{}
 \titlespacing{\paragraph}{0pt}{1em}{0.5em}
 \usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\counterwithin{figure}{section}
+\captionsetup[figure]{labelfont=normalfont}
 \usepackage{ragged2e}
 \usepackage{multicol}
 
@@ -93,8 +96,6 @@
 \interlinepenalty=10000
 \urlstyle{same}
 \bibliographystyle{unsrturl}
-% Сохраняем полный список, пока ссылки не проставлены в тексте.
-\nocite{*}
 \bibliography{technical_parts/bibl}
 \endgroup
 \end{document}

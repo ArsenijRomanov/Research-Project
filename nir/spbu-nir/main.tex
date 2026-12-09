@@ -23,7 +23,9 @@
 \titlespacing{\paragraph}{0pt}{1em}{0.5em}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{float}
+\usepackage{tabularx}
 \counterwithin{figure}{section}
+\counterwithin{table}{section}
 \captionsetup[figure]{labelfont=normalfont}
 \usepackage{ragged2e}
 \usepackage{multicol}
@@ -88,6 +90,8 @@
 \input{technical_parts/intro.tex}
 \input{sections/problem.tex}
 \input{sections/literature.tex}
+\input{sections/research.tex}
+\input{technical_parts/summary}
 
 \phantomsection
 \addcontentsline{toc}{section}{Список литературы}

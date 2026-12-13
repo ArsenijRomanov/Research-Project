@@ -27,9 +27,9 @@
 
 Архитектура данного подхода представлена на рис.~\ref{fig:database-queue}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/database-queue.png}
+    \includegraphics[width=0.85\textwidth]{figures/database-queue.png}
     \caption{Архитектура очереди задач поверх базы данных приложения}
     \label{fig:database-queue}
 \end{figure}
@@ -80,9 +80,9 @@
 
 Архитектура данного подхода представлена на рис.~\ref{fig:broker-queue}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/broker-queue.png}
+    \includegraphics[width=0.85\textwidth]{figures/broker-queue.png}
     \caption{Архитектура очереди задач на базе отдельного брокера сообщений}
     \label{fig:broker-queue}
 \end{figure}
@@ -140,7 +140,7 @@ Apache Kafka~\cite{kafka-docs}, RabbitMQ~\cite{rabbitmq-docs}
 между фиксацией изменений прикладных данных и публикацией
 сообщения в брокер.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/dual-write.png}
     \caption{Нарушение атомарности постановки задачи при двойной записи}
@@ -167,9 +167,9 @@ Apache Kafka~\cite{kafka-docs}, RabbitMQ~\cite{rabbitmq-docs}
 Последовательность взаимодействия компонентов при данном
 подходе представлена на рис.~\ref{fig:outbox-polling}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/outbox-polling.png}
+    \includegraphics[width=0.85\textwidth]{figures/outbox-polling.png}
     \caption{Постановка задачи посредством Transactional Outbox
     с периодическим опросом таблицы}
     \label{fig:outbox-polling}
@@ -200,9 +200,9 @@ Apache Kafka~\cite{kafka-docs}, RabbitMQ~\cite{rabbitmq-docs}
 Последовательность взаимодействия компонентов при данном
 подходе представлена на рис.~\ref{fig:outbox-cdc}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/outbox-cdc.png}
+    \includegraphics[width=0.85\textwidth]{figures/outbox-cdc.png}
     \caption{Постановка задачи посредством Transactional Outbox
     с использованием захвата изменений данных}
     \label{fig:outbox-cdc}
@@ -292,12 +292,18 @@ Apache Artemis~\cite{artemis-docs}.
 
 Архитектура данного подхода представлена на рис.~\ref{fig:native-queue}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/native-queue.png}
+    \includegraphics[width=0.85\textwidth]{figures/native-queue.png}
     \caption{Архитектура очереди на базе встроенных механизмов СУБД}
     \label{fig:native-queue}
 \end{figure}
+
+Одним из примеров реализации данного подхода является СУБД
+YDB~\cite{ydb-topics}, предоставляющая встроенный механизм
+организации очередей сообщений на основе топиков и поддерживающая
+выполнение операций над строковыми таблицами и топиками
+в рамках одной транзакции.
 
 Встроенные механизмы очередей могут давать следующие преимущества:
 

@@ -1,0 +1,105 @@
+\documentclass[10pt]{article}
+\usepackage[left=30mm, top=20mm, right=15mm, bottom=20mm,nohead, includefoot,footskip=35pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english,russian]{babel}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{indentfirst}
+\setlength\parindent{12.5mm}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\titleformat{\section}[hang]
+    {\normalfont\huge\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+    {\normalfont\LARGE\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}[hang]
+    {\normalfont\Large\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{\paragraph}[block]
+    {\normalfont\Large\bfseries}{}{0pt}{}
+\titlespacing{\paragraph}{0pt}{1em}{0.5em}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{tabularx}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\captionsetup[figure]{labelfont=normalfont}
+\usepackage{ragged2e}
+\usepackage{multicol}
+
+\usepackage{listings}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vect}[1]{\boldsymbol{#1}} % Uncomment for BOLD vectors.
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+\lstset{language=Java}
+\lstset{style=mystyle}
+
+
+ 
+\newenvironment{theorem}[2][Theorem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{lemma}[2][Lemma]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{exercise}[2][Exercise]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{problem}[2][Problem]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{question}[2][Question]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{corollary}[2][Corollary]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+\renewcommand\contentsname{Оглавление}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+\input{titles/title.tex}
+\input{technical_parts/content.tex}
+\Large
+\input{technical_parts/intro.tex}
+\input{sections/problem.tex}
+\input{sections/literature.tex}
+\input{sections/research.tex}
+\input{technical_parts/summary}
+
+\phantomsection
+\addcontentsline{toc}{section}{Список литературы}
+\begingroup
+\raggedright
+\interlinepenalty=10000
+\urlstyle{same}
+\bibliographystyle{unsrturl}
+\bibliography{technical_parts/bibl}
+\endgroup
+\end{document}
